@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Game Tình Yêu</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#ffb6c1;
+font-family:sans-serif;
+overflow:hidden;
+}
+
+/* khung iphone */
+
+.phone{
+width:390px;
+height:844px;
+background:linear-gradient(180deg,#ff9ab3,#ffd1dc);
+border-radius:40px;
+overflow:hidden;
+position:relative;
+text-align:center;
+color:white;
+animation:camera 5s ease forwards;
+}
+
+/* camera cinematic */
+
+@keyframes camera{
+0%{transform:scale(0.7)}
+100%{transform:scale(1)}
+}
+
+/* hoa nền */
+
+.flower{
+position:absolute;
+top:-20px;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(900px)}
+}
+
+/* game */
+
+#game{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+}
+
+.heart{
+position:absolute;
+font-size:28px;
+cursor:pointer;
+}
+
+/* score */
+
+#score{
+margin-top:30px;
+font-size:24px;
+}
+
+/* hoa hồng */
+
+#rose{
+display:none;
+font-size:80px;
+margin-top:200px;
+animation:bloom 2s forwards;
+}
+
+@keyframes bloom{
+0%{transform:scale(0)}
+100%{transform:scale(1)}
+}
+
+/* thư */
+
+#letter{
+display:none;
+width:300px;
+background:white;
+color:#ff4d6d;
+margin:auto;
+border-radius:20px;
+padding:20px;
+margin-top:120px;
+transform:scaleY(0);
+transform-origin:top;
+animation:openLetter 2s forwards;
+}
+
+@keyframes openLetter{
+0%{transform:scaleY(0)}
+100%{transform:scaleY(1)}
+}
+
+/* hình ảnh */
+
+#loveImage{
+
+display:none;
+
+margin-top:20px;
+
+animation:imageShow 2s forwards;
+
+}
+
+#loveImage img{
+
+width:200px;
+border-radius:20px;
+
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+
+}
+
+@keyframes imageShow{
+
+0%{
+opacity:0;
+transform:scale(0.5)
+}
+
+100%{
+opacity:1;
+transform:scale(1)
+}
+
+}
+
+/* pháo hoa */
+
+.fire{
+position:absolute;
+width:5px;
+height:5px;
+background:yellow;
+border-radius:50%;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1}
+100%{transform:scale(15);opacity:0}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="phone">
+
+<div id="game">
+
+<h2>Bắt 10 trái tim để mở quà ❤️</h2>
+
+<div id="score">0 / 10</div>
+
+</div>
+
+<div id="rose">
+
+🌹
+
+</div>
+
+<div id="letter">
+
+<h3>Gửi em ❤️</h3>
+
+<p>
+
+Chúc em ngày 8/3 thật hạnh phúc  
+Cảm ơn em vì đã xuất hiện  
+trong cuộc đời anh 🌸
+
+</p>
+
+<div id="loveImage">
+
+<img src="vk_iu_thuy_8_3.jpg">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let score=0
+
+function spawnHeart(){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*350+"px"
+
+heart.style.top=Math.random()*700+"px"
+
+document.getElementById("game").appendChild(heart)
+
+heart.onclick=function(){
+
+score++
+
+document.getElementById("score").innerText=score+" / 10"
+
+heart.remove()
+
+if(score>=10){
+startLove()
+}
+
+}
+
+setTimeout(()=>heart.remove(),3000)
+
+}
+
+setInterval(spawnHeart,700)
+
+/* kết thúc game */
+
+function startLove(){
+
+document.getElementById("game").style.display="none"
+
+let rose=document.getElementById("rose")
+
+rose.style.display="block"
+
+setTimeout(showLetter,3000)
+
+}
+
+/* mở thư */
+
+function showLetter(){
+
+document.getElementById("rose").style.display="none"
+
+document.getElementById("letter").style.display="block"
+
+setTimeout(showImage,2000)
+
+fireworks()
+
+}
+
+/* hiện ảnh */
+
+function showImage(){
+
+document.getElementById("loveImage").style.display="block"
+
+}
+
+/* pháo hoa */
+
+function fireworks(){
+
+for(let i=0;i<120;i++){
+
+let f=document.createElement("div")
+
+f.className="fire"
+
+f.style.left=Math.random()*390+"px"
+
+f.style.top=Math.random()*800+"px"
+
+document.querySelector(".phone").appendChild(f)
+
+setTimeout(()=>f.remove(),1000)
+
+}
+
+}
+
+/* hoa rơi */
+
+function flower(){
+
+let f=document.createElement("div")
+
+f.className="flower"
+
+f.innerHTML="🌸"
+
+f.style.left=Math.random()*390+"px"
+
+f.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.querySelector(".phone").appendChild(f)
+
+setTimeout(()=>f.remove(),6000)
+
+}
+
+setInterval(flower,300)
+
+</script>
+
+</body>
+
+</html>
